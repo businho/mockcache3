@@ -156,6 +156,7 @@ Traceback (most recent call last):
 MockcachedKeyTypeError: Key must be str()'s
 
 """
+
 import copy
 import datetime
 
@@ -374,7 +375,7 @@ def check_key(key, key_extra_len=0):
     Is not a string (Raises MockcachedKeyTypeError)
     Is None (Raises MockcachedKeyNoneError)
     """
-    if type(key) == tuple:
+    if type(key) is tuple:
         key = key[1]
     if not key:
         raise Client.MockcachedKeyNoneError("Key is None")
